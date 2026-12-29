@@ -1,7 +1,7 @@
 ![Audit History Pro](./assets/banner.svg)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f6cbd)
-![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-0f6cbd)
+![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-0f6cbd)
 ![Power Apps PCF](https://img.shields.io/badge/Power%20Apps-PCF%20control-0f6cbd)
 ![Languages: English and Arabic](https://img.shields.io/badge/UI-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f6cbd)
 
@@ -82,6 +82,8 @@ The control follows the user's Dynamics 365 language. Arabic (1025) switches the
 - **Print:** a report you can save as PDF from the browser's print dialog
 - **JSON:** copied to the clipboard
 
+Masked columns stay masked in every export.
+
 ## How it works
 
 ```mermaid
@@ -107,28 +109,21 @@ The control calls the Dataverse Web API as the signed-in user, so Dataverse secu
 
 ### Build and deploy
 
-This repository holds the control's source. Create a PCF project around it, then build. In PowerShell:
-
 ```powershell
-# 1. Get the source
+# 1. Get the source and install the build tools
 git clone https://github.com/alfarajataladdin/AuditHistoryPro.git
+cd AuditHistoryPro
+npm install
 
-# 2. Create a PCF project next to it
-mkdir AuditHistoryPro-build
-cd AuditHistoryPro-build
-pac pcf init --namespace ALFA --name AuditHistoryPro --template field --run-npm-install
-
-# 3. Copy the control into the project
-$src = "../AuditHistoryPro"
-Copy-Item "$src/ControlManifest.Input.xml", "$src/index.ts", "$src/css", "$src/src" ./AuditHistoryPro -Recurse -Force
-
-# 4. Build
+# 2. Build
 npm run build
 
-# 5. Deploy
+# 3. Deploy to your environment
 pac auth create --environment "https://yourorg.crm.dynamics.com"
 pac pcf push --publisher-prefix alfa
 ```
+
+To build solution files you can import by hand instead, run `./build-solution.ps1`. It needs the .NET SDK. The files are created under `Solutions/ALFA_AuditHistoryPro_Solution/bin`.
 
 ### Add it to a form
 
@@ -154,13 +149,13 @@ To restore a value, they also need write access to the record and the column.
 | `enableRestore` | `true` | Shows or hides the Restore button |
 | `defaultView` | `timeline` | First view: `timeline`, `compare` or `lifecycle` |
 | `maskedColumns` | empty | Logical names to mask, separated by commas, such as `emailaddress1,telephone1` |
-| `maxRecords` | `100` | Number of latest events to load, from 10 to 500 |
+| `maxRecords` | `100` | Events to load per page, from 10 to 500 |
 | `apiVersion` | `v9.2` | Use `v9.1` for Dynamics 365 on-premises 9.1 |
 
 ## Known limitations
 
-- **Masking is a display aid, not a security control.** It covers Timeline, Field Lifecycle, CSV and print. Snapshot Compare, the restore dialog, **Copy** and **Copy JSON** show the real values. To protect a column, use Dataverse column-level security.
-- The control loads the latest `maxRecords` events, up to 500. Search, filters and exports cover only the loaded events.
+- **Masking is a display aid, not a security control.** Anyone who can open the control can select **Reveal**, and the values still reach the browser. To protect a column, use Dataverse column-level security.
+- Search, filters, comparisons and exports cover only the events loaded so far. Select **Load More** to bring in older ones.
 - Dataverse caps large audited values at about 5 KB, so those can't be restored.
 - A few labels, such as the operation filter, are still in English in the Arabic interface.
 
@@ -168,14 +163,19 @@ To restore a value, they also need write access to the record and the column.
 
 ```text
 AuditHistoryPro/
-├── ControlManifest.Input.xml   Control definition and properties
-├── index.ts                    UI, filters, exports and events
-├── src/
-│   ├── auditService.ts         Web API calls, diffs and restore
-│   └── types.ts                Types and English/Arabic text
-├── css/AuditHistoryPro.css     Styles
-├── generated/                  Types generated from the manifest
-└── assets/                     Images and video for this README
+├── AuditHistoryPro/
+│   ├── ControlManifest.Input.xml   Control definition and properties
+│   ├── index.ts                    UI, filters, exports and events
+│   ├── src/
+│   │   ├── auditService.ts         Web API calls, diffs and restore
+│   │   └── types.ts                Types and English/Arabic text
+│   └── css/AuditHistoryPro.css     Styles
+├── assets/                         Images and video for this README
+├── Solutions/                      Dataverse solution project
+├── build-solution.ps1              Builds the managed and unmanaged solution files
+├── ALFA_AuditHistoryPro.pcfproj    Project file used by pac
+├── package.json                    Build scripts and dependencies
+└── LICENSE
 ```
 
 ## Contributing
