@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="Audit History Pro: an email value is changed by mistake, then restored">
+<style>
+text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.h{font-size:62px;font-weight:700;letter-spacing:-1.5px;fill:#0f172a}.s{font-size:23px;fill:#475569}
+.l{font-size:16px;fill:#64748b}.v{font-size:25px;font-weight:600}.d{font-size:15px;fill:#475569}
+.b,.c{opacity:0}
+.a{animation:a 9s infinite}.b{animation:b 9s infinite}.c{animation:c 9s infinite}
+.line{stroke-dasharray:440;animation:line 9s infinite}
+.d1{animation:d1 9s infinite}.d2{animation:d2 9s infinite}.d3{animation:d3 9s infinite}
+@keyframes a{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
+@keyframes b{0%,30%{opacity:0}33%,62%{opacity:1}65%,100%{opacity:0}}
+@keyframes c{0%,62%{opacity:0}65%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes line{0%,8%{stroke-dashoffset:440}30%,40%{stroke-dashoffset:220}62%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:440}}
+@keyframes d1{0%,97%{opacity:1}100%{opacity:1}}
+@keyframes d2{0%,29%{opacity:0}33%,96%{opacity:1}100%{opacity:0}}
+@keyframes d3{0%,61%{opacity:0}65%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.a,.b{opacity:0}.c{opacity:1}.line{stroke-dashoffset:0}}
+</style>
+<rect width="1280" height="360" rx="18" fill="#e4edf6"/>
+<text class="h" x="64" y="160">Audit History Pro</text>
+<text class="s" x="66" y="206">See who changed what on a Dataverse record,</text>
+<text class="s" x="66" y="238">and put the old value back.</text>
+<rect x="700" y="70" width="516" height="116" rx="12" fill="#fff"/>
+<text class="l" x="726" y="106">Email</text>
+<g class="a"><text class="v" x="726" y="150" fill="#0f172a">layla.haddad@contoso.com</text></g>
+<g class="b"><rect x="716" y="120" width="160" height="42" rx="6" fill="#fef2f2"/><text class="v" x="726" y="150" fill="#991b1b">bhb@ds.fdf</text></g>
+<g class="c"><rect x="716" y="120" width="362" height="42" rx="6" fill="#f0fdf4"/><text class="v" x="726" y="150" fill="#166534">layla.haddad@contoso.com</text></g>
+<path d="M738 240H1178" stroke="#c3d3e3" stroke-width="4"/>
+<path class="line" d="M738 240H1178" stroke="#0f6cbd" stroke-width="4"/>
+<g class="d1"><circle cx="738" cy="240" r="11" fill="#0f6cbd"/><text class="d" x="726" y="280">Created</text></g>
+<g class="d2"><circle cx="958" cy="240" r="11" fill="#b42318"/><text class="d" x="958" y="280" text-anchor="middle">Overwritten</text></g>
+<g class="d3"><circle cx="1178" cy="240" r="11" fill="#16803c"/><text class="d" x="1190" y="280" text-anchor="end">Restored</text></g>
+</svg>
